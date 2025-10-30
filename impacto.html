@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Impacto - Día Mundial de la Ciencia</title>
+  <style>
+    /* ====== ESTILO GENERAL ====== */
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      background: #f5f9ff;
+      color: #222;
+      line-height: 1.7;
+    }
+
+    h1, h2, h3, h4 {
+      color: #0b3d91;
+    }
+
+    /* ====== ENCABEZADO Y NAVEGACIÓN ====== */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #0b3d91;
+      color: white;
+      padding: 15px 30px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-weight: bold;
+      font-size: 1.6em;
+    }
+
+    .navbar ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+    }
+
+    .navbar li {
+      margin-left: 20px;
+      position: relative;
+    }
+
+    .navbar a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .navbar a:hover, .active {
+      color: #ffe86f;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background: #1b4fa3;
+      top: 100%;
+      left: 0;
+      min-width: 180px;
+      border-radius: 8px;
+      padding: 5px 0;
+    }
+
+    .dropdown-content li {
+      margin: 0;
+    }
+
+    .dropdown-content a {
+      display: block;
+      padding: 10px 15px;
+      color: white;
+    }
+
+    .dropdown-content a:hover {
+      background: #274fb8;
+    }
+
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: none;
+      color: white;
+      font-size: 1.5em;
+    }
+
+    @media (max-width: 768px) {
+      .navbar ul {
+        flex-direction: column;
+        background: #0b3d91;
+        width: 100%;
+        display: none;
+      }
+      .navbar ul.show {
+        display: flex;
+      }
+      .menu-toggle {
+        display: block;
+      }
+    }
+
+    /* ====== HERO ====== */
+    .hero {
+      background: linear-gradient(rgba(0,0,50,0.55), rgba(0,0,50,0.55)),
+                  url('https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=1500&q=80');
+      background-size: cover;
+      background-position: center;
+      color: white;
+      text-align: center;
+      padding: 100px 20px;
+    }
+
+    .hero h1 {
+      font-size: 2.6em;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      font-size: 1.2em;
+      max-width: 750px;
+      margin: 0 auto;
+    }
+
+    /* ====== CONTENIDO ====== */
+    .contenido {
+      max-width: 950px;
+      margin: 60px auto;
+      padding: 0 20px;
+    }
+
+    .contenido h2 {
+      margin-top: 40px;
+      font-size: 1.9em;
+    }
+
+    .cards {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 20px;
+      margin: 40px 0;
+    }
+
+    .card {
+      flex: 1 1 280px;
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+    }
+
+    .card.visible {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .proyectos {
+      list-style: none;
+      padding: 0;
+    }
+
+    .proyectos li {
+      background: #e7f1ff;
+      margin: 8px 0;
+      padding: 10px 15px;
+      border-left: 5px solid #0b3d91;
+      border-radius: 6px;
+      font-size: 1.05em;
+    }
+
+    footer {
+      background: #0b3d91;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 50px;
+      font-size: 0.95em;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">SCIENCIA</div>
+    <nav class="navbar">
+      <button class="menu-toggle" id="menuToggle">☰</button>
+      <ul class="menu" id="menu">
+        <li><a href="index.html">Inicio</a></li>
+        <li class="dropdown">
+          <a href="#" class="active">Secciones ▾</a>
+          <ul class="dropdown-content">
+            <li><a href="concienciacion.html">Concienciación Social</a></li>
+            <li><a href="impacto.html" class="active">Impacto</a></li>
+            <li><a href="eventos.html">Eventos</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="hero">
+    <section class="intro">
+      <h1>Impacto de la Ciencia en la Paz y el Desarrollo</h1>
+      <p>La ciencia transforma nuestro mundo cada día, impulsando avances médicos, sostenibilidad y cooperación internacional.</p>
+    </section>
+  </main>
+
+  <section class="contenido">
+    <h2>Áreas de impacto</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Salud y Bienestar</h3>
+        <p>Vacunas, tratamientos y prevención de enfermedades mejoran la calidad de vida y reducen desigualdades.</p>
+      </div>
+      <div class="card">
+        <h3>Medio Ambiente</h3>
+        <p>Comprender el cambio climático y desarrollar energías limpias protege nuestro planeta para futuras generaciones.</p>
+      </div>
+      <div class="card">
+        <h3>Tecnología y Educación</h3>
+        <p>Internet, IA y educación digital amplían el acceso al conocimiento y oportunidades para todos.</p>
+      </div>
+    </div>
+
+    <h2>Datos destacados</h2>
+    <ul class="proyectos">
+      <li>Más de 80 países colaboran en proyectos científicos internacionales.</li>
+      <li>La energía renovable cubre más del 30% de la demanda energética en varios países.</li>
+      <li>La ciencia ha ayudado a reducir la pobreza extrema a la mitad en los últimos 20 años.</li>
+      <li>Proyectos científicos promueven la cooperación y la paz entre naciones.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>© 2025 Día Mundial de la Ciencia | Inspirando conocimiento para la paz</p>
+  </footer>
+
+  <script>
+    // Menú desplegable móvil
+    const menuToggle = document.getElementById('menuToggle');
+    const menu = document.getElementById('menu');
+    if (menuToggle) {
+      menuToggle.addEventListener('click', () => {
+        menu.classList.toggle('show');
+      });
+    }
+
+    // Animación de tarjetas
+    window.addEventListener('scroll', () => {
+      const cards = document.querySelectorAll('.card');
+      const triggerPoint = window.innerHeight * 0.9;
+      cards.forEach(card => {
+        const top = card.getBoundingClientRect().top;
+        if (top < triggerPoint) {
+          card.classList.add('visible');
+        }
+      });
+    });
+
+    // Animación al cargar
+    window.addEventListener('load', () => {
+      const cards = document.querySelectorAll('.card');
+      cards.forEach((card, i) => {
+        setTimeout(() => {
+          card.classList.add('visible');
+        }, i * 150);
+      });
+    });
+  </script>
+</body>
+</html>
